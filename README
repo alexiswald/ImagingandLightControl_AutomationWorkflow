@@ -1,0 +1,53 @@
+### Automated Behavioral Imaging and Light Control System
+
+This repository provides a modular system for automated behavioral experiments using controlled lighting and image capture. It combines hardware and software to create fully automated, reproducible, modulatory experimental workflows. The system integrates three main components:
+   * Time-lapse image capture (Mac terminal)
+   * Arduino LED controller with light control commands
+   * Python scheduler for Arduino light control commands
+
+Downstream pipelines and workflows, including:
+   * NegativePhototacticBehavior_AnalysisPipeline:
+     https://github.com/alexiswald/NegativePhototacticBehavior_AnalysisPipeline
+   * ActivityPattern-CircadianAnalysis_Workflow: 
+     https://github.com/alexiswald/ActivityPattern-CircadianAnalysis_Workflow 
+can be used to quantify behavior, activity patterns, and circadian rhythms.
+
+
+## 1. Time-lapse Capture
+
+A Bash (Mac Terminal) script that captures images from a USB camera at scheduled intervals. Captured images serve as input for Noldus EthoVision tracking software and can be analyzed with the downstream pipelines and workflows described above.  
+
+Usage:
+bash takephotos.sh <duration> <interval>
+   * duration = total duration to capture images (e.g., 1s, 1m, 1h)
+   * interval = interval between images in seconds
+example: bash takephotos.sh 4h 1
+Note: the start time of photo collection can be scheduled in the script. 
+
+
+## 2. Arduino LED Controller
+
+Controls an LED plate connected to pin 9. Allows for automated light/dark cycles, graduated dawn/dusk transitions, and optional lighting modulations (e.g. pulses of light). The Python Arduino Scheduler communicates with the Arduino via serial connection, so run this first and keep it open during the experiment.
+
+Currently supports:
+   * "startdawn": gradually increase LED brightness
+   * "startdusk": gradually decrease LED brightness
+   * "daypulse": light pulse during the day
+   * "nightpulse": light pulse at night
+   * "holdday": maintain daylight levels
+   * "holdnight": maintain 0 light
+Note: Brightness levels can be adjusted in the script
+
+
+## 3. Python Arduino Scheduler
+
+A Python script that communicates with the Arduino via serial commands to control light transitions. It enables precise scheduling of the Arduino commands controlling light on/off and dawn/dusk transitions, with optional modulations available.
+
+Currently supports:
+   * "startdawn"
+   * "startdusk"
+Optional modulations (extendable):
+   * "daypulse"
+   * "nightpulse"
+   * "holdday"
+   * "holdnight"
